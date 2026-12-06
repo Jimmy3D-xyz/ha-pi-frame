@@ -113,6 +113,7 @@ async def test_admin(hass: HomeAssistant, frame, admin_entry) -> None:
 
     await hass.services.async_call("update", "install", {"entity_id": "update.pi_frame_software"}, blocking=True)
     assert len(_calls(frame, "POST", "/api/maintenance/update/github/install")) == 1
+    assert hass.states.get("update.pi_frame_software").attributes["in_progress"] is True
 
 
 async def test_unreachable(hass: HomeAssistant, aioclient_mock, entry) -> None:

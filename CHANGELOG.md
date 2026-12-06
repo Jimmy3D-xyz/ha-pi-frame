@@ -1,5 +1,9 @@
 # Changes
 
+## 0.1.1
+
+- Installing a Pi Frame update from Home Assistant now shows "Installing" straight away, and the update clears as soon as the frame is back on the new version (before, nothing showed for up to two minutes)
+
 ## 0.1.0
 
 The first version of the Pi Frame integration for Home Assistant.

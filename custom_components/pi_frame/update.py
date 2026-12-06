@@ -8,16 +8,18 @@ available (from Maintenance), and installing stays on the frame's page.
 from __future__ import annotations
 
 import re
+import time
 from typing import Any
 
 from homeassistant.components.update import UpdateDeviceClass, UpdateEntity, UpdateEntityFeature
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from .coordinator import PiFrameConfigEntry
 from .entity import PiFrameEntity
 
 AVAILABLE = re.compile(r"Version (\S+) is available")
+INSTALL_TIMEOUT = 15 * 60  # stop showing "installing" if the frame never comes back with a new version
 
 
 async def async_setup_entry(
@@ -34,7 +36,24 @@ class PiFrameUpdate(PiFrameEntity, UpdateEntity):
     def __init__(self, coordinator) -> None:
         super().__init__(coordinator, "software")
         if coordinator.client.has_admin:
-            self._attr_supported_features = UpdateEntityFeature.INSTALL | UpdateEntityFeature.RELEASE_NOTES
+            self._attr_supported_features = (
+                UpdateEntityFeature.INSTALL | UpdateEntityFeature.PROGRESS | UpdateEntityFeature.RELEASE_NOTES
+            )
+        # the version the frame had when we asked it to install, and when
+        self._installing_from: str | None = None
+        self._installing_since = 0.0
+
+    @callback
+    def _handle_coordinator_update(self) -> None:
+        if self._installing_from is not None and (
+            self.installed_version != self._installing_from
+            or time.monotonic() - self._installing_since > INSTALL_TIMEOUT
+        ):
+            # the frame is back on its new version: read the update check again straight away
+            self._installing_from = None
+            self.coordinator.refresh_slow_soon()
+            self.hass.async_create_task(self.coordinator.async_request_refresh())
+        super()._handle_coordinator_update()
 
     @property
     def _available(self) -> dict | None:
@@ -69,6 +88,8 @@ class PiFrameUpdate(PiFrameEntity, UpdateEntity):
 
     @property
     def in_progress(self) -> bool:
+        if self._installing_from is not None:
+            return True
         gh = self.coordinator.data.github
         return bool(gh and gh.get("busy") == "downloading")
 
@@ -79,4 +100,6 @@ class PiFrameUpdate(PiFrameEntity, UpdateEntity):
     async def async_install(self, version: str | None, backup: bool, **kwargs: Any) -> None:
         # the frame installs, then restarts itself; it shows as unavailable for a minute or so
         await self._act(self.coordinator.client.github_install(), refresh=False)
-        self.coordinator.refresh_slow_soon()
+        self._installing_from = self.installed_version
+        self._installing_since = time.monotonic()
+        self.async_write_ha_state()
