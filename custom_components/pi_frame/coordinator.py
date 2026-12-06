@@ -6,6 +6,7 @@ import asyncio
 import logging
 import time
 from dataclasses import dataclass, field
+from datetime import UTC, datetime, timedelta
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
@@ -32,6 +33,7 @@ class PiFrameData:
     albums: list[dict] = field(default_factory=list)
     github: dict | None = None  # only with the admin password
     admin_error: str | None = None
+    started: datetime | None = None  # when the frame last started (steady between reads)
 
 
 type PiFrameConfigEntry = ConfigEntry[PiFrameCoordinator]
@@ -47,6 +49,18 @@ class PiFrameCoordinator(DataUpdateCoordinator[PiFrameData]):
         self.client = client
         self._slow_at = 0.0
         self._admin_warned = False
+
+    @staticmethod
+    def _started(uptime, before: datetime | None) -> datetime | None:
+        """When the frame started, from its uptime. Each reading lands a second or two
+        apart, so the time is kept unless it moved by more than a couple of minutes
+        (a restart): otherwise the Started sensor flickers between neighbouring minutes."""
+        if uptime is None:
+            return before
+        t = (datetime.now(UTC) - timedelta(seconds=int(uptime))).replace(second=0, microsecond=0)
+        if before is not None and abs((t - before).total_seconds()) <= 120:
+            return before
+        return t
 
     def _note_version(self, version: str | None) -> None:
         """Keep the device's firmware version in step after the frame updates
@@ -72,6 +86,7 @@ class PiFrameCoordinator(DataUpdateCoordinator[PiFrameData]):
             data = PiFrameData(
                 system=old.system, status=status, config=config, monitor=monitor, presence=presence,
                 maintenance=old.maintenance, albums=old.albums, github=old.github, admin_error=old.admin_error,
+                started=old.started,
             )
             if time.monotonic() >= self._slow_at or not data.system:
                 data.system, data.maintenance, data.albums = await asyncio.gather(
@@ -81,6 +96,7 @@ class PiFrameCoordinator(DataUpdateCoordinator[PiFrameData]):
                     await self._read_github(data)
                 self._slow_at = time.monotonic() + SLOW_INTERVAL.total_seconds()
             self._note_version(data.status.get("version"))
+            data.started = self._started(data.system.get("uptime"), old.started)
         except PiFrameAuthError as err:
             raise ConfigEntryAuthFailed(str(err)) from err
         except PiFrameError as err:

@@ -4,6 +4,7 @@
 
 - A frame that's already set up is no longer shown again under "Discovered" when it has a page password (for example after it restarts). Pi Frame 0.38.1 and newer announce their ID for this; older frames are recognised by their address.
 - The frame's firmware version in Home Assistant follows the frame when it updates itself, without reloading the integration
+- The "Started" time no longer flicks between neighbouring minutes (each flick showed in the logbook)
 
 ## 0.1.2
 

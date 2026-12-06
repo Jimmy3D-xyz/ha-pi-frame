@@ -144,3 +144,18 @@ async def test_firmware_version_follows_the_frame(hass: HomeAssistant, frame, en
     await entry.runtime_data.async_refresh()
     await hass.async_block_till_done()
     assert reg.async_get_device(identifiers={(DOMAIN, DEVICE_ID)}).sw_version == "0.38.1"
+
+
+def test_started_stays_put_between_reads() -> None:
+    """Readings of the uptime land a second or two apart: the Started time mustn't
+    flick between neighbouring minutes (each flick filled the logbook)."""
+    from datetime import UTC, datetime, timedelta
+
+    from custom_components.pi_frame.coordinator import PiFrameCoordinator
+
+    first = PiFrameCoordinator._started(3600, None)
+    assert first == (datetime.now(UTC) - timedelta(seconds=3600)).replace(second=0, microsecond=0)
+    assert PiFrameCoordinator._started(3600 - 61, first) == first  # same start, read a bit off
+    restarted = PiFrameCoordinator._started(30, first)  # a restart: the new time
+    assert restarted != first
+    assert PiFrameCoordinator._started(None, first) == first

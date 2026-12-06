@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime
 from typing import Any
 
 from homeassistant.components.sensor import (
@@ -48,12 +48,7 @@ def _worst(d: PiFrameData) -> str | None:
 
 
 def _started(d: PiFrameData) -> datetime | None:
-    up = d.system.get("uptime")
-    if up is None:
-        return None
-    # rounded to the minute, so the state doesn't change on every read
-    t = datetime.now(UTC) - timedelta(seconds=int(up))
-    return t.replace(second=0, microsecond=0)
+    return d.started  # worked out by the coordinator, steady between reads
 
 
 def _storage_free(d: PiFrameData) -> float | None:
