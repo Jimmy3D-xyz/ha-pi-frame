@@ -1,5 +1,10 @@
 # Changes
 
+## 0.1.3
+
+- A frame that's already set up is no longer shown again under "Discovered" when it has a page password (for example after it restarts). Pi Frame 0.38.1 and newer announce their ID for this; older frames are recognised by their address.
+- The frame's firmware version in Home Assistant follows the frame when it updates itself, without reloading the integration
+
 ## 0.1.2
 
 - Pi Frame now has its own icon in Home Assistant (needs Home Assistant 2026.3 or newer)

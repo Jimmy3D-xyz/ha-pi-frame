@@ -121,3 +121,26 @@ async def test_unreachable(hass: HomeAssistant, aioclient_mock, entry) -> None:
     entry.add_to_hass(hass)
     assert not await hass.config_entries.async_setup(entry.entry_id)
     assert entry.state.name == "SETUP_RETRY"
+
+
+async def test_firmware_version_follows_the_frame(hass: HomeAssistant, frame, entry) -> None:
+    """After the frame updates itself, the device shows the new version without a reload."""
+    import copy
+
+    from .conftest import STATUS
+
+    await _setup(hass, entry)
+    reg = dr.async_get(hass)
+    device = reg.async_get_device(identifiers={(DOMAIN, DEVICE_ID)})
+    assert device.sw_version == "0.38.0"
+    frame.clear_requests()
+    frame.get(BASE + "/api/status", json={**copy.deepcopy(STATUS), "version": "0.38.1"})
+    for path in ("/api/system-info", "/api/config", "/api/monitor", "/api/presence", "/api/maintenance", "/api/albums"):
+        from . import conftest
+        body = {"/api/system-info": conftest.SYSTEM, "/api/config": conftest.CONFIG, "/api/monitor": conftest.MONITOR,
+                "/api/presence": conftest.PRESENCE, "/api/maintenance": conftest.MAINTENANCE,
+                "/api/albums": conftest.ALBUMS}[path]
+        frame.get(BASE + path, json=copy.deepcopy(body))
+    await entry.runtime_data.async_refresh()
+    await hass.async_block_till_done()
+    assert reg.async_get_device(identifiers={(DOMAIN, DEVICE_ID)}).sw_version == "0.38.1"

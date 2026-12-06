@@ -10,6 +10,7 @@ from dataclasses import dataclass, field
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryAuthFailed
+from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
 from .api import PiFrameAdminError, PiFrameAuthError, PiFrameClient, PiFrameError
@@ -47,6 +48,16 @@ class PiFrameCoordinator(DataUpdateCoordinator[PiFrameData]):
         self._slow_at = 0.0
         self._admin_warned = False
 
+    def _note_version(self, version: str | None) -> None:
+        """Keep the device's firmware version in step after the frame updates
+        (Home Assistant only reads it when the integration loads otherwise)."""
+        if not version:
+            return
+        reg = dr.async_get(self.hass)
+        device = reg.async_get_device(identifiers={(DOMAIN, self.config_entry.unique_id)})
+        if device is not None and device.sw_version != version:
+            reg.async_update_device(device.id, sw_version=version)
+
     def refresh_slow_soon(self) -> None:
         """Read the slow details on the next refresh too (after an album or update change)."""
         self._slow_at = 0.0
@@ -69,6 +80,7 @@ class PiFrameCoordinator(DataUpdateCoordinator[PiFrameData]):
                 if c.has_admin:
                     await self._read_github(data)
                 self._slow_at = time.monotonic() + SLOW_INTERVAL.total_seconds()
+            self._note_version(data.status.get("version"))
         except PiFrameAuthError as err:
             raise ConfigEntryAuthFailed(str(err)) from err
         except PiFrameError as err:

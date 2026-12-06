@@ -104,6 +104,16 @@ class PiFrameConfigFlow(ConfigFlow, domain=DOMAIN):
             return self.async_abort(reason="not_pi_frame")
         self._host = str(discovery_info.ip_address)
         self._port = discovery_info.port or DEFAULT_PORT
+        # frames from 0.38.1 announce their ID: a frame we already have is known
+        # without asking it (which its page password would refuse)
+        if frame_id := discovery_info.properties.get("id"):
+            await self.async_set_unique_id(frame_id)
+            self._abort_if_unique_id_configured(updates={CONF_HOST: self._host, CONF_PORT: self._port})
+        # older frames: one we already have at this address, or by this name
+        names = {self._host, (discovery_info.hostname or "").rstrip(".").lower()} - {""}
+        for entry in self._async_current_entries(include_ignore=False):
+            if str(entry.data.get(CONF_HOST, "")).lower() in names:
+                return self.async_abort(reason="already_configured")
         try:
             info = await PiFrameClient(async_get_clientsession(self.hass), self._host, self._port).system_info()
         except PiFrameAuthError:
