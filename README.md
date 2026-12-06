@@ -25,7 +25,7 @@ stay on the frame's own page, and Home Assistant only tells you when an update i
 
 ## Install
 
-1. In HACS, open the menu (⋮) → **Custom repositories**, add
+1. In **Marketplace** (HACS, as it used to be called), open the menu (⋮) → **Custom repositories**, add
    `https://github.com/Jimmy3D-xyz/ha-pi-frame` as an **Integration**, then download **Pi Frame**.
 2. Restart Home Assistant.
 3. Your frame should appear under **Settings → Devices & services** as found. Select **Add**.
