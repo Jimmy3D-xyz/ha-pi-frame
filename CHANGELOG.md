@@ -1,0 +1,17 @@
+# Changes
+
+## 0.1.0
+
+The first version of the Pi Frame integration for Home Assistant.
+
+- **Screen:** turn it on and off, and set the monitor's brightness
+- **Slideshow:** next and previous picture, next set, 3D turn, pause the slideshow
+- **Videos:** play a video or a clip, stop the video, sound and volume
+- **Settings:** slideshow style, jokes and facts, picture changes, collages, the clock and other on-screen info, the screen schedule, night dimming, and a switch for each album
+- **On screen:** the picture the frame is showing, for dashboards
+- **Sensors:** someone nearby, video playing, needs attention, health, photos and videos, CPU temperature, storage, Wi-Fi
+- **Updates:** Pi Frame versions in Settings → Updates. With the admin password, install them and restart the frame from Home Assistant
+- **Show on Pi Frame** action: put a camera snapshot or picture on the frame
+- Found on your network automatically
+
+Works with the Pi Frame you already have. No changes needed on the frame.

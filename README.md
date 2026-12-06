@@ -91,3 +91,8 @@ The tests run against a pretend frame. The frame's API is described in Pi Frame'
 [developer guide](https://github.com/Jimmy3D-xyz/pi-frame/blob/main/docs/developers.md#api).
 
 MIT licence.
+
+## Releasing
+
+Raise `version` in `custom_components/pi_frame/manifest.json`, add a `## <version>` section to
+`CHANGELOG.md`, push, then run **Actions → Release → Run workflow**.
