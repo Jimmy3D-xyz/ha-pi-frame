@@ -1,0 +1,93 @@
+# Pi Frame for Home Assistant
+
+Control your [Pi Frame](https://github.com/Jimmy3D-xyz/pi-frame) from Home Assistant: the
+screen, the slideshow, videos and albums. You can also put a camera snapshot on the frame
+when something happens, and see how the frame is doing.
+
+It talks to the frame over your home network. Nothing goes through the internet.
+
+## What you get
+
+| | |
+| --- | --- |
+| **Screen** | A light: turn the screen on and off, and set the monitor's brightness |
+| **On screen** | The picture on the frame right now, for a picture card on a dashboard |
+| **Buttons** | Next and previous picture, next set, 3D turn, play a video, play a clip, stop the video |
+| **Switches** | Slideshow (pause and carry on), videos in the slideshow, video sound, clock, date, weather, photo details, memories, showcase, and one switch for each album |
+| **Choices** | Slideshow style, jokes and facts, picture changes, photos in a collage, video moments, photo order, clock corner and size |
+| **Numbers and times** | Video volume, minutes per photo and per collage, night brightness, screen schedule and night dimming times |
+| **Sensors** | Picture name, next and last change, style now, photos, videos, health, someone nearby (presence sensor), video playing, needs attention, CPU temperature, storage, Wi-Fi |
+| **Updates** | New Pi Frame versions appear in Settings → Updates |
+
+With the frame's **admin password**, you also get **Restart frame software**, **Restart the Pi**
+and **Check for updates**, and you can install updates from Home Assistant. Without it, those
+stay on the frame's own page, and Home Assistant only tells you when an update is available.
+
+## Install
+
+1. In HACS, open the menu (⋮) → **Custom repositories**, add
+   `https://github.com/Jimmy3D-xyz/ha-pi-frame` as an **Integration**, then download **Pi Frame**.
+2. Restart Home Assistant.
+3. Your frame should appear under **Settings → Devices & services** as found. Select **Add**.
+   If it doesn't, select **Add integration → Pi Frame** and enter `piframe.local` (or the
+   frame's address).
+4. Enter the page password if your frame has one. Enter the admin password too, if you want
+   the restart and update controls.
+
+To change the address or passwords later, open the frame in **Devices & services**, select
+the menu (⋮) and choose **Reconfigure**.
+
+The Pi Frame needs no changes for this. It works with the version you already have.
+
+## Show a camera on the frame
+
+The **Show on Pi Frame** action (`pi_frame.show_image`) puts a camera snapshot, an image
+entity or a picture from a web address on the frame. It turns the screen on first, and can
+carry on with the slideshow after a set time.
+
+```yaml
+# Show the side gate camera for a minute when the gate opens at night
+triggers:
+  - trigger: state
+    entity_id: binary_sensor.side_gate
+    to: "on"
+conditions:
+  - condition: sun
+    after: sunset
+actions:
+  - action: pi_frame.show_image
+    data:
+      device_id: YOUR_FRAME_DEVICE_ID   # pick the frame in the action editor
+      entity_id: camera.side_gate
+      seconds: 60
+```
+
+## Ideas
+
+- Turn the **Screen** off when everyone leaves, and on when someone gets home.
+- Dim the **Screen** with the room's lights, or from a light sensor.
+- Use **Someone nearby** from the frame's presence sensor in your own automations.
+- Add a **Picture entity card** for **On screen** to see what the frame is showing.
+- The frame's live view can sit on a dashboard too: a **Webpage card** with
+  `http://piframe.local/live`.
+
+## Good to know
+
+- Home Assistant checks the frame every 10 seconds, and the slower details (health,
+  storage, albums, updates) every 2 minutes.
+- The **Someone nearby** sensor is only available when the frame has a presence sensor
+  switched on.
+- ESP32 photo frames aren't Pi Frames. Use the
+  [ESP32 PhotoFrame integration](https://github.com/aitjcize/ha-esp32-photoframe) for those.
+
+## For developers
+
+```sh
+pip install -r requirements_test.txt
+python -m pytest -q
+```
+
+The tests run against a pretend frame. The frame's API is described in Pi Frame's
+[developer guide](https://github.com/Jimmy3D-xyz/pi-frame/blob/main/docs/developers.md#api).
+
+MIT licence.

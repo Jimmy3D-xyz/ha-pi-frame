@@ -1,0 +1,214 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Add a Pi Frame",
+        "description": "Enter your frame's address. It's usually piframe.local, or the address shown on the frame's welcome screen.",
+        "data": {
+          "host": "Address",
+          "port": "Port",
+          "password": "Page password",
+          "admin_password": "Admin password"
+        },
+        "data_description": {
+          "host": "For example piframe.local or 192.168.1.50.",
+          "password": "Only if your frame's page has a password.",
+          "admin_password": "Optional. Lets Home Assistant install Pi Frame updates and restart the frame. Leave it empty to keep those on the frame's own page."
+        }
+      },
+      "discovery_confirm": {
+        "title": "Pi Frame found",
+        "description": "Found {name} at {host}. Add it to Home Assistant?",
+        "data": {
+          "password": "Page password",
+          "admin_password": "Admin password"
+        },
+        "data_description": {
+          "password": "Only if your frame's page has a password.",
+          "admin_password": "Optional. Lets Home Assistant install Pi Frame updates and restart the frame."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Page password",
+        "description": "{name} is asking for its page password.",
+        "data": { "password": "Page password" }
+      },
+      "reconfigure": {
+        "title": "Change the frame's details",
+        "data": {
+          "host": "Address",
+          "port": "Port",
+          "password": "Page password",
+          "admin_password": "Admin password"
+        },
+        "data_description": {
+          "admin_password": "Leave it empty to remove the restart and update controls."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Couldn't reach the frame. Check the address, and that the frame is on.",
+      "invalid_auth": "That isn't the frame's page password.",
+      "invalid_admin": "That isn't the frame's admin password (or the frame doesn't have one yet: set it under Maintenance → Admin).",
+      "not_pi_frame": "That's an ESP32 photo frame, not a Pi Frame. Use the ESP32 PhotoFrame integration for it.",
+      "unknown": "Something unexpected went wrong. The Home Assistant log has the details."
+    },
+    "abort": {
+      "already_configured": "This frame is already set up.",
+      "cannot_connect": "Couldn't reach the frame.",
+      "not_pi_frame": "That's an ESP32 photo frame, not a Pi Frame.",
+      "reauth_successful": "Thanks, the frame is connected again.",
+      "reconfigure_successful": "The frame's details are updated.",
+      "wrong_frame": "That address is a different frame."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "presence": { "name": "Someone nearby" },
+      "video_playing": { "name": "Video playing" },
+      "needs_attention": { "name": "Needs attention" },
+      "away": { "name": "Away from home Wi-Fi" }
+    },
+    "button": {
+      "next": { "name": "Next picture" },
+      "previous": { "name": "Previous picture" },
+      "next_set": { "name": "Next set" },
+      "turn_3d": { "name": "3D turn" },
+      "play_video": { "name": "Play a video" },
+      "play_clip": { "name": "Play a clip" },
+      "stop_video": { "name": "Stop video" },
+      "restart": { "name": "Restart frame software" },
+      "reboot": { "name": "Restart the Pi" },
+      "check_updates": { "name": "Check for updates" }
+    },
+    "image": {
+      "on_screen": { "name": "On screen" }
+    },
+    "light": {
+      "screen": { "name": "Screen" }
+    },
+    "number": {
+      "video_volume": { "name": "Video volume" },
+      "single_minutes": { "name": "Minutes per photo" },
+      "collage_minutes": { "name": "Minutes per collage" },
+      "night_brightness": { "name": "Night brightness" }
+    },
+    "select": {
+      "slideshow_style": {
+        "name": "Slideshow style",
+        "state": {
+          "classic": "Classic",
+          "story": "Story",
+          "spotlight": "Spotlight",
+          "living": "Living collage"
+        },
+        "state_attributes": { "taking_turns": { "name": "Taking turns" } }
+      },
+      "jokes_facts": {
+        "name": "Jokes and facts",
+        "state": { "off": "Off", "jokes": "Jokes", "facts": "Facts", "both": "Both" }
+      },
+      "transition_effects": {
+        "name": "Picture changes",
+        "state": { "fade": "Fades", "moves": "Fades, zooms and slides", "all": "Everything, with 3D turns" }
+      },
+      "collage_count": {
+        "name": "Photos in a collage",
+        "state": { "mix": "Mix it up", "3": "3", "4": "4", "5": "5" }
+      },
+      "video_moments": {
+        "name": "Video moments",
+        "state": {
+          "off": "Off",
+          "15": "Every 15 minutes",
+          "30": "Every 30 minutes",
+          "60": "Every hour",
+          "120": "Every 2 hours",
+          "240": "Every 4 hours"
+        }
+      },
+      "order": {
+        "name": "Photo order",
+        "state": { "random": "Random", "sequential": "In order" }
+      },
+      "overlay_corner": {
+        "name": "Clock corner",
+        "state": {
+          "bottom-left": "Bottom left",
+          "bottom-right": "Bottom right",
+          "top-left": "Top left",
+          "top-right": "Top right"
+        }
+      },
+      "overlay_size": {
+        "name": "On-screen info size",
+        "state": { "small": "Small", "medium": "Medium", "large": "Large" }
+      }
+    },
+    "sensor": {
+      "current_picture": { "name": "Picture" },
+      "next_change": { "name": "Next change" },
+      "last_change": { "name": "Last change" },
+      "style_now": {
+        "name": "Style now",
+        "state": {
+          "classic": "Classic",
+          "story": "Story",
+          "spotlight": "Spotlight",
+          "living": "Living collage"
+        }
+      },
+      "photos": { "name": "Photos", "unit_of_measurement": "photos" },
+      "videos": { "name": "Videos", "unit_of_measurement": "videos" },
+      "health": {
+        "name": "Health",
+        "state": { "ok": "All good", "warn": "Worth a look", "bad": "Needs fixing" }
+      },
+      "cpu_temperature": { "name": "CPU temperature" },
+      "storage_free": { "name": "Storage free" },
+      "storage_used": { "name": "Storage used" },
+      "wifi_network": { "name": "Wi-Fi network" },
+      "wifi_signal": { "name": "Wi-Fi signal" },
+      "started": { "name": "Started" }
+    },
+    "switch": {
+      "slideshow": { "name": "Slideshow" },
+      "videos": { "name": "Videos in the slideshow" },
+      "video_sound": { "name": "Video sound" },
+      "clock": { "name": "Clock" },
+      "date": { "name": "Date" },
+      "weather": { "name": "Weather" },
+      "photo_info": { "name": "Photo details" },
+      "memories": { "name": "Memories" },
+      "showcase": { "name": "Showcase" },
+      "screen_schedule": { "name": "Screen schedule" },
+      "night_dimming": { "name": "Night dimming" },
+      "monitor_standby": { "name": "Monitor standby when off" },
+      "collages": { "name": "Collages" },
+      "album": { "name": "Album {album}" }
+    },
+    "time": {
+      "screen_on_time": { "name": "Screen on at" },
+      "screen_off_time": { "name": "Screen off at" },
+      "monitor_night_from": { "name": "Night dimming from" },
+      "monitor_night_to": { "name": "Night dimming until" }
+    },
+    "update": {
+      "software": { "name": "Software" }
+    }
+  },
+  "services": {
+    "show_image": {
+      "name": "Show on Pi Frame",
+      "description": "Shows a camera snapshot, a picture entity or a picture from a web address on the frame.",
+      "fields": {
+        "device_id": { "name": "Frame", "description": "The Pi Frame (or frames) to show it on." },
+        "entity_id": { "name": "Camera or image", "description": "A camera (its current snapshot) or an image entity." },
+        "url": { "name": "Web address", "description": "A picture's web address, used when no camera or image is chosen." },
+        "seconds": { "name": "For how long", "description": "Carry on with the slideshow after this long. Leave empty to keep it on screen until the next change." },
+        "wake_screen": { "name": "Turn the screen on", "description": "Turn the screen on first if it's off." }
+      }
+    }
+  }
+}

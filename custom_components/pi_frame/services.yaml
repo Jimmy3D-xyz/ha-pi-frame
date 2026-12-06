@@ -1,0 +1,32 @@
+show_image:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: pi_frame
+          multiple: true
+    entity_id:
+      example: camera.side_gate
+      selector:
+        entity:
+          domain:
+            - camera
+            - image
+    url:
+      example: "https://example.com/picture.jpg"
+      selector:
+        text:
+          type: url
+    seconds:
+      example: 60
+      selector:
+        number:
+          min: 5
+          max: 3600
+          unit_of_measurement: seconds
+          mode: box
+    wake_screen:
+      default: true
+      selector:
+        boolean:

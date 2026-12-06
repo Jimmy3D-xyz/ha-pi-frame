@@ -1,0 +1,19 @@
+{
+  "domain": "pi_frame",
+  "name": "Pi Frame",
+  "after_dependencies": ["camera", "image"],
+  "codeowners": ["@JimmySte"],
+  "config_flow": true,
+  "documentation": "https://github.com/Jimmy3D-xyz/ha-pi-frame",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/Jimmy3D-xyz/ha-pi-frame/issues",
+  "requirements": [],
+  "version": "0.1.0",
+  "zeroconf": [
+    {
+      "type": "_esp32-pframe._tcp.local.",
+      "properties": { "board": "raspberrypi_lcd" }
+    }
+  ]
+}

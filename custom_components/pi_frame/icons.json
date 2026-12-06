@@ -1,0 +1,76 @@
+{
+  "entity": {
+    "button": {
+      "next": { "default": "mdi:skip-next" },
+      "previous": { "default": "mdi:skip-previous" },
+      "next_set": { "default": "mdi:view-grid-plus" },
+      "turn_3d": { "default": "mdi:rotate-3d-variant" },
+      "play_video": { "default": "mdi:play-box" },
+      "play_clip": { "default": "mdi:filmstrip" },
+      "stop_video": { "default": "mdi:stop" },
+      "restart": { "default": "mdi:restart" },
+      "check_updates": { "default": "mdi:update" }
+    },
+    "image": { "on_screen": { "default": "mdi:image-frame" } },
+    "light": { "screen": { "default": "mdi:monitor" } },
+    "number": {
+      "video_volume": { "default": "mdi:volume-high" },
+      "single_minutes": { "default": "mdi:timer-outline" },
+      "collage_minutes": { "default": "mdi:timer-outline" },
+      "night_brightness": { "default": "mdi:weather-night" }
+    },
+    "select": {
+      "slideshow_style": { "default": "mdi:view-carousel" },
+      "jokes_facts": { "default": "mdi:emoticon-happy-outline" },
+      "transition_effects": { "default": "mdi:transition" },
+      "collage_count": { "default": "mdi:view-dashboard" },
+      "video_moments": { "default": "mdi:movie-open" },
+      "order": { "default": "mdi:shuffle-variant" },
+      "overlay_corner": { "default": "mdi:arrow-bottom-left" },
+      "overlay_size": { "default": "mdi:format-size" }
+    },
+    "sensor": {
+      "current_picture": { "default": "mdi:image" },
+      "next_change": { "default": "mdi:clock-fast" },
+      "last_change": { "default": "mdi:clock-check-outline" },
+      "style_now": { "default": "mdi:view-carousel" },
+      "photos": { "default": "mdi:image-multiple" },
+      "videos": { "default": "mdi:filmstrip-box-multiple" },
+      "health": { "default": "mdi:heart-pulse" },
+      "storage_free": { "default": "mdi:sd" },
+      "storage_used": { "default": "mdi:sd" },
+      "wifi_network": { "default": "mdi:wifi" },
+      "wifi_signal": { "default": "mdi:wifi-strength-3" },
+      "started": { "default": "mdi:power" }
+    },
+    "binary_sensor": {
+      "video_playing": { "default": "mdi:play-circle-outline" },
+      "away": { "default": "mdi:home-export-outline" }
+    },
+    "switch": {
+      "slideshow": { "default": "mdi:play-pause" },
+      "videos": { "default": "mdi:filmstrip" },
+      "video_sound": { "default": "mdi:volume-high", "state": { "off": "mdi:volume-off" } },
+      "clock": { "default": "mdi:clock-outline" },
+      "date": { "default": "mdi:calendar" },
+      "weather": { "default": "mdi:weather-partly-cloudy" },
+      "photo_info": { "default": "mdi:information-outline" },
+      "memories": { "default": "mdi:calendar-heart" },
+      "showcase": { "default": "mdi:star-box-multiple" },
+      "screen_schedule": { "default": "mdi:calendar-clock" },
+      "night_dimming": { "default": "mdi:weather-night" },
+      "monitor_standby": { "default": "mdi:monitor-off" },
+      "collages": { "default": "mdi:view-dashboard" },
+      "album": { "default": "mdi:folder-image" }
+    },
+    "time": {
+      "screen_on_time": { "default": "mdi:monitor" },
+      "screen_off_time": { "default": "mdi:monitor-off" },
+      "monitor_night_from": { "default": "mdi:weather-night" },
+      "monitor_night_to": { "default": "mdi:weather-sunny" }
+    }
+  },
+  "services": {
+    "show_image": { "service": "mdi:image-frame" }
+  }
+}
