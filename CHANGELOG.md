@@ -1,5 +1,9 @@
 # Changes
 
+## 0.2.0
+
+- A **Pi Frame** dashboard card comes with the integration: the picture on the frame, with previous, pause, next, video and screen buttons, a brightness slider, and notes when someone's nearby or the frame needs a look. Find it under **Add card** → **Pi Frame**.
+
 ## 0.1.3
 
 - A frame that's already set up is no longer shown again under "Discovered" when it has a page password (for example after it restarts). Pi Frame 0.38.1 and newer announce their ID for this; older frames are recognised by their address.

@@ -39,6 +39,29 @@ the menu (⋮) and choose **Reconfigure**.
 
 The Pi Frame needs no changes for this. It works with the version you already have.
 
+## Dashboard card
+
+The integration comes with a **Pi Frame** card. Edit a dashboard, select **Add card**, and
+search for **Pi Frame**. Choose your frame and it's ready.
+
+It shows the picture on the frame, with **previous**, **pause/carry on**, **next**, **play a
+video** and **screen on/off** underneath, and a brightness slider while the screen is on. It
+also shows when someone's near the frame and when the frame needs a look. Tap the picture to
+see it larger.
+
+In the card's settings you can give it a title, and hide the brightness slider or the video
+button. In YAML:
+
+```yaml
+type: custom:pi-frame-card
+device: YOUR_FRAME_DEVICE_ID   # chosen for you in the card editor
+title: Lounge                  # optional
+show_brightness: true
+show_video: true
+```
+
+After updating the integration, reload the dashboard page if the card doesn't appear yet.
+
 ## Show a camera on the frame
 
 The **Show on Pi Frame** action (`pi_frame.show_image`) puts a camera snapshot, an image
@@ -67,7 +90,6 @@ actions:
 - Turn the **Screen** off when everyone leaves, and on when someone gets home.
 - Dim the **Screen** with the room's lights, or from a light sensor.
 - Use **Someone nearby** from the frame's presence sensor in your own automations.
-- Add a **Picture entity card** for **On screen** to see what the frame is showing.
 - The frame's live view can sit on a dashboard too: a **Webpage card** with
   `http://piframe.local/live`.
 
