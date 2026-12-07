@@ -7,6 +7,7 @@
  *   title: Living room                    # optional, defaults to the frame's name
  *   show_brightness: true                 # optional
  *   show_video: true                      # optional
+ *   style: button                         # optional: a small button that opens the card as a popup
  */
 
 const DOMAIN = "pi_frame";
@@ -66,6 +67,35 @@ const STYLE = `
   .bright input { flex: 1; accent-color: var(--primary-color); }
   .bright span { width: 38px; text-align: right; font-size: 13px; }
   .problem { padding: 16px; color: var(--error-color, #db4437); }
+  .tile { display: flex; align-items: center; gap: 12px; padding: 10px 12px; cursor: pointer; height: 100%; box-sizing: border-box; }
+  .tile:focus-visible { outline: 2px solid var(--primary-color); outline-offset: -2px; }
+  .thumb {
+    flex: none; width: 64px; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: #111;
+    display: flex; align-items: center; justify-content: center; color: #bbb;
+  }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .thumb.off img { filter: grayscale(1) brightness(.35); }
+  .tile .text { flex: 1; min-width: 0; }
+  .tile .title { font-size: 14px; }
+  .tile .status { font-size: 12px; overflow: hidden; text-overflow: ellipsis; display: block; }
+  .tile .dot { flex: none; color: var(--warning-color, #ff9800); --mdc-icon-size: 20px; }
+`;
+
+const POPUP_STYLE = `
+  .back {
+    position: fixed; inset: 0; z-index: 100; background: rgba(0, 0, 0, .55);
+    display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box;
+    animation: fade .15s ease-out;
+  }
+  .box { position: relative; width: min(600px, 100%); max-height: 100%; overflow: auto; padding-top: 48px; }
+  .close {
+    all: unset; position: absolute; right: 0; top: 0; z-index: 1; cursor: pointer;
+    width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    color: #fff; background: rgba(255, 255, 255, .18);
+  }
+  .close:hover { background: rgba(255, 255, 255, .3); }
+  .close:focus-visible { outline: 2px solid var(--primary-color); }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 `;
 
 function esc(s) {
@@ -91,7 +121,12 @@ class PiFrameCard extends HTMLElement {
 
   set hass(hass) {
     this._hass = hass;
+    if (this._popupCard) this._popupCard.hass = hass;
     this._render();
+  }
+
+  get _isButton() {
+    return this._config?.style === "button";
   }
 
   connectedCallback() {
@@ -101,14 +136,15 @@ class PiFrameCard extends HTMLElement {
 
   disconnectedCallback() {
     clearInterval(this._tick);
+    this._closePopup();
   }
 
   getCardSize() {
-    return 6;
+    return this._isButton ? 1 : 6;
   }
 
   getGridOptions() {
-    return { columns: 12, min_columns: 6, rows: "auto" };
+    return this._isButton ? { columns: 6, min_columns: 3, rows: 1 } : { columns: 12, min_columns: 6, rows: "auto" };
   }
 
   static getStubConfig(hass) {
@@ -123,6 +159,17 @@ class PiFrameCard extends HTMLElement {
         { name: "device", required: true, selector: { device: { integration: DOMAIN } } },
         { name: "title", selector: { text: {} } },
         {
+          name: "style", selector: {
+            select: {
+              mode: "dropdown",
+              options: [
+                { value: "full", label: "The whole card" },
+                { value: "button", label: "A small button that opens the card" },
+              ],
+            },
+          },
+        },
+        {
           type: "grid", name: "", schema: [
             { name: "show_brightness", selector: { boolean: {} } },
             { name: "show_video", selector: { boolean: {} } },
@@ -132,6 +179,7 @@ class PiFrameCard extends HTMLElement {
       computeLabel: (s) => ({
         device: "Frame",
         title: "Title (leave empty to use the frame's name)",
+        style: "Show as",
         show_brightness: "Brightness slider",
         show_video: "Video button",
       })[s.name],
@@ -197,6 +245,23 @@ class PiFrameCard extends HTMLElement {
     else if (!running) status = "Slideshow paused";
     else status = fromNow(st("nextChange")?.state);
 
+    if (this._isButton) {
+      root.innerHTML = `<style>${STYLE}</style>
+        <ha-card>
+          <div class="tile" role="button" tabindex="0" aria-label="Open ${esc(title)}">
+            <div class="thumb ${on ? "" : "off"}">${src ? `<img src="${esc(src)}" alt="">` : `<ha-icon icon="mdi:image-frame"></ha-icon>`}</div>
+            <div class="text"><div class="title">${esc(title)}</div><span class="status">${esc(status)}</span></div>
+            ${attention ? `<ha-icon class="dot" icon="mdi:alert" title="The frame needs a look"></ha-icon>` : ""}
+          </div>
+        </ha-card>`;
+      const tile = root.querySelector(".tile");
+      tile.addEventListener("click", () => this._openPopup());
+      tile.addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); this._openPopup(); }
+      });
+      return;
+    }
+
     const btn = (act, icon, label, extra = "") =>
       `<button data-act="${act}" title="${label}" aria-label="${label}" ${extra}><ha-icon icon="${icon}"></ha-icon></button>`;
     const off = unavailable ? "disabled" : "";
@@ -259,7 +324,42 @@ class PiFrameCard extends HTMLElement {
 
   _more(entityId) {
     if (!entityId) return;
-    this.dispatchEvent(new CustomEvent("hass-more-info", { bubbles: true, composed: true, detail: { entityId } }));
+    // a card in a popup sits outside the dashboard, so the button card passes it on (and the popup closes,
+    // so it isn't over the details)
+    const from = this._opener || this;
+    if (this._opener) this._opener._closePopup();
+    from.dispatchEvent(new CustomEvent("hass-more-info", { bubbles: true, composed: true, detail: { entityId } }));
+  }
+
+  _openPopup() {
+    if (this._popup) return;
+    const host = document.createElement("div");
+    const root = host.attachShadow({ mode: "open" });
+    root.innerHTML = `<style>${POPUP_STYLE}</style>
+      <div class="back"><div class="box" role="dialog" aria-modal="true">
+        <button class="close" aria-label="Close" title="Close"><ha-icon icon="mdi:close"></ha-icon></button>
+      </div></div>`;
+    const card = document.createElement("pi-frame-card");
+    const { style, ...full } = this._config;
+    card.setConfig(full);
+    card._opener = this;
+    card.hass = this._hass;
+    root.querySelector(".box").appendChild(card);
+    root.querySelector(".back").addEventListener("click", (ev) => { if (ev.target === ev.currentTarget) this._closePopup(); });
+    root.querySelector(".close").addEventListener("click", () => this._closePopup());
+    this._onKey = (ev) => { if (ev.key === "Escape") this._closePopup(); };
+    window.addEventListener("keydown", this._onKey);
+    document.body.appendChild(host);
+    this._popup = host;
+    this._popupCard = card;
+    root.querySelector(".close").focus();
+  }
+
+  _closePopup() {
+    if (!this._popup) return;
+    window.removeEventListener("keydown", this._onKey);
+    this._popup.remove();
+    this._popup = this._popupCard = null;
   }
 }
 
@@ -269,7 +369,7 @@ if (!customElements.get("pi-frame-card")) {
   window.customCards.push({
     type: "pi-frame-card",
     name: "Pi Frame",
-    description: "The picture on your Pi Frame, with next, previous, pause, video and screen controls.",
+    description: "The picture on your Pi Frame, with next, previous, pause, video and screen controls. Can also be a small button that opens it.",
     preview: true,
     documentationURL: "https://github.com/Jimmy3D-xyz/ha-pi-frame#dashboard-card",
   });

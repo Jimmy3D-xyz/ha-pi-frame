@@ -1,5 +1,9 @@
 # Changes
 
+## 0.3.0
+
+- The Pi Frame card can be a small button instead: the picture as a thumbnail, the frame's name and what it's doing. Tap it and the whole card opens as a popup. Choose **Show as → A small button that opens the card** in the card's settings, for dashboards with little room.
+
 ## 0.2.0
 
 - A **Pi Frame** dashboard card comes with the integration: the picture on the frame, with previous, pause, next, video and screen buttons, a brightness slider, and notes when someone's nearby or the frame needs a look. Find it under **Add card** → **Pi Frame**.

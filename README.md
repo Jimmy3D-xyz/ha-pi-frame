@@ -49,8 +49,12 @@ video** and **screen on/off** underneath, and a brightness slider while the scre
 also shows when someone's near the frame and when the frame needs a look. Tap the picture to
 see it larger.
 
-In the card's settings you can give it a title, and hide the brightness slider or the video
-button. In YAML:
+Short of room? Under **Show as**, choose **A small button that opens the card**. The card
+becomes a small button with the picture as a thumbnail and what the frame's doing, and tapping
+it opens the whole card as a popup.
+
+In the card's settings you can also give it a title, and hide the brightness slider or the
+video button. In YAML:
 
 ```yaml
 type: custom:pi-frame-card
@@ -58,6 +62,7 @@ device: YOUR_FRAME_DEVICE_ID   # chosen for you in the card editor
 title: Lounge                  # optional
 show_brightness: true
 show_video: true
+style: button                  # optional: a small button that opens the card
 ```
 
 After updating the integration, reload the dashboard page if the card doesn't appear yet.
