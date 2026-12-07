@@ -65,6 +65,21 @@ show_video: true
 style: button                  # optional: a small button that opens the card
 ```
 
+### Open it from a button you already have
+
+Any button or badge with a tap action can open the popup too, so it takes no extra room.
+Set its tap action to:
+
+```yaml
+tap_action:
+  action: fire-dom-event
+  pi_frame:
+    device: YOUR_FRAME_DEVICE_ID
+```
+
+For example, the frame's **Screen** in a glance card: it shows whether the screen is on, and
+tapping it opens the frame.
+
 After updating the integration, reload the dashboard page if the card doesn't appear yet.
 
 ## Show a camera on the frame

@@ -1,5 +1,9 @@
 # Changes
 
+## 0.3.1
+
+- Any button already on a dashboard can open the Pi Frame popup (for example one in a glance card or a badge), so it needs no room of its own. See "Open it from a button you already have" in the README.
+
 ## 0.3.0
 
 - The Pi Frame card can be a small button instead: the picture as a thumbnail, the frame's name and what it's doing. Tap it and the whole card opens as a popup. Choose **Show as → A small button that opens the card** in the card's settings, for dashboards with little room.

@@ -8,6 +8,13 @@
  *   show_brightness: true                 # optional
  *   show_video: true                      # optional
  *   style: button                         # optional: a small button that opens the card as a popup
+ *
+ * Any button on a dashboard can open the popup too, with HA's "fire-dom-event" tap action:
+ *
+ *   tap_action:
+ *     action: fire-dom-event
+ *     pi_frame:
+ *       device: <the frame's device id>     # and any of the options above
  */
 
 const DOMAIN = "pi_frame";
@@ -333,35 +340,62 @@ class PiFrameCard extends HTMLElement {
 
   _openPopup() {
     if (this._popup) return;
-    const host = document.createElement("div");
-    const root = host.attachShadow({ mode: "open" });
-    root.innerHTML = `<style>${POPUP_STYLE}</style>
-      <div class="back"><div class="box" role="dialog" aria-modal="true">
-        <button class="close" aria-label="Close" title="Close"><ha-icon icon="mdi:close"></ha-icon></button>
-      </div></div>`;
-    const card = document.createElement("pi-frame-card");
     const { style, ...full } = this._config;
-    card.setConfig(full);
-    card._opener = this;
-    card.hass = this._hass;
-    root.querySelector(".box").appendChild(card);
-    root.querySelector(".back").addEventListener("click", (ev) => { if (ev.target === ev.currentTarget) this._closePopup(); });
-    root.querySelector(".close").addEventListener("click", () => this._closePopup());
-    this._onKey = (ev) => { if (ev.key === "Escape") this._closePopup(); };
-    window.addEventListener("keydown", this._onKey);
-    document.body.appendChild(host);
-    this._popup = host;
-    this._popupCard = card;
-    root.querySelector(".close").focus();
+    this._popup = openPopup(full, this._hass, this, () => { this._popup = null; this._popupCard = null; });
+    this._popupCard = this._popup.card;
   }
 
   _closePopup() {
-    if (!this._popup) return;
-    window.removeEventListener("keydown", this._onKey);
-    this._popup.remove();
-    this._popup = this._popupCard = null;
+    if (this._popup) this._popup.close();
   }
 }
+
+/*
+ * The popup: the whole card over the dashboard. `opener` is an element inside Home Assistant's page,
+ * for the details dialog; `onClose` runs when it closes.
+ */
+function openPopup(config, hass, opener, onClose = () => {}) {
+  const host = document.createElement("div");
+  const root = host.attachShadow({ mode: "open" });
+  root.innerHTML = `<style>${POPUP_STYLE}</style>
+    <div class="back"><div class="box" role="dialog" aria-modal="true">
+      <button class="close" aria-label="Close" title="Close"><ha-icon icon="mdi:close"></ha-icon></button>
+    </div></div>`;
+  const card = document.createElement("pi-frame-card");
+  card.setConfig(config);
+  card.hass = hass;
+  const popup = { card, close: null };
+  card._opener = { _closePopup: () => popup.close(), dispatchEvent: (ev) => opener.dispatchEvent(ev) };
+  root.querySelector(".box").appendChild(card);
+  const onKey = (ev) => { if (ev.key === "Escape") popup.close(); };
+  popup.close = () => {
+    window.removeEventListener("keydown", onKey);
+    host.remove();
+    onClose();
+  };
+  root.querySelector(".back").addEventListener("click", (ev) => { if (ev.target === ev.currentTarget) popup.close(); });
+  root.querySelector(".close").addEventListener("click", () => popup.close());
+  window.addEventListener("keydown", onKey);
+  document.body.appendChild(host);
+  root.querySelector(".close").focus();
+  return popup;
+}
+
+// "fire-dom-event" tap actions with a pi_frame: section open the popup from any button
+let shared = null;
+window.addEventListener("ll-custom", (ev) => {
+  const config = ev.detail?.pi_frame;
+  if (!config || shared) return;
+  const ha = document.querySelector("home-assistant");
+  if (!ha?.hass) return;
+  const { style, ...full } = typeof config === "object" ? config : {};
+  let last = ha.hass;
+  const keepUp = setInterval(() => { if (ha.hass !== last) { last = ha.hass; shared.card.hass = last; } }, 1000);
+  shared = openPopup({ show_brightness: true, show_video: true, ...full }, ha.hass, ha, () => {
+    clearInterval(keepUp);
+    shared = null;
+  });
+});
 
 if (!customElements.get("pi-frame-card")) {
   customElements.define("pi-frame-card", PiFrameCard);
