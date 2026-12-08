@@ -1,6 +1,6 @@
 # Changes
 
-## 0.1.4
+## 0.3.2
 
 - "Photos in a collage" offers 1 to 6 (needs Pi Frame 0.39.0 or newer for 1, 2 and 6)
 
