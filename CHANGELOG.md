@@ -1,5 +1,9 @@
 # Changes
 
+## Not released yet
+
+- Slideshow style and Style now know Build-up (needs Pi Frame 0.39.0 or newer)
+
 ## 0.3.2
 
 - "Photos in a collage" offers 1 to 6 (needs Pi Frame 0.39.0 or newer for 1, 2 and 6)

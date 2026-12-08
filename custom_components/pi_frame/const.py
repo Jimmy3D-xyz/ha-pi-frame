@@ -19,7 +19,7 @@ PI_FRAME_BOARD = "raspberrypi_lcd"
 
 MANUFACTURER = "Pi Frame"
 
-SLIDESHOW_STYLES = ["classic", "story", "spotlight", "living"]
+SLIDESHOW_STYLES = ["classic", "story", "spotlight", "living", "buildup"]
 
 SERVICE_SHOW_IMAGE = "show_image"
 ATTR_URL = "url"

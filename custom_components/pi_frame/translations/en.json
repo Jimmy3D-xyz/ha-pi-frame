@@ -101,7 +101,8 @@
           "classic": "Classic",
           "story": "Story",
           "spotlight": "Spotlight",
-          "living": "Living collage"
+          "living": "Living collage",
+          "buildup": "Build-up"
         },
         "state_attributes": { "taking_turns": { "name": "Taking turns" } }
       },
@@ -156,7 +157,8 @@
           "classic": "Classic",
           "story": "Story",
           "spotlight": "Spotlight",
-          "living": "Living collage"
+          "living": "Living collage",
+          "buildup": "Build-up"
         }
       },
       "photos": { "name": "Photos", "unit_of_measurement": "photos" },
