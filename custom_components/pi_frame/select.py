@@ -50,7 +50,7 @@ SELECTS: tuple[PiFrameSelectDescription, ...] = (
         read=_plain("transition_effects")[0], write=_plain("transition_effects")[1],
     ),
     PiFrameSelectDescription(
-        key="collage_count", translation_key="collage_count", options=["mix", "3", "4", "5"],
+        key="collage_count", translation_key="collage_count", options=["mix", "1", "2", "3", "4", "5", "6"],
         read=_numbers("collage_count", "mix")[0], write=_numbers("collage_count", "mix")[1],
     ),
     PiFrameSelectDescription(

@@ -1,5 +1,9 @@
 # Changes
 
+## 0.1.4
+
+- "Photos in a collage" offers 1 to 6 (needs Pi Frame 0.39.0 or newer for 1, 2 and 6)
+
 ## 0.3.1
 
 - Any button already on a dashboard can open the Pi Frame popup (for example one in a glance card or a badge), so it needs no room of its own. See "Open it from a button you already have" in the README.
