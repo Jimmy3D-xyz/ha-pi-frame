@@ -80,6 +80,7 @@
       "stop_video": { "name": "Stop video" },
       "restart": { "name": "Restart frame software" },
       "reboot": { "name": "Restart the Pi" },
+      "shutdown": { "name": "Shut down the Pi" },
       "check_updates": { "name": "Check for updates" }
     },
     "image": {
@@ -92,6 +93,8 @@
       "video_volume": { "name": "Video volume" },
       "single_minutes": { "name": "Minutes per photo" },
       "collage_minutes": { "name": "Minutes per collage" },
+      "living_minutes": { "name": "Living collage: minutes per swap" },
+      "build_minutes": { "name": "Build-up: minutes per photo" },
       "night_brightness": { "name": "Night brightness" }
     },
     "select": {

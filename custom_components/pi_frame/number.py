@@ -1,4 +1,4 @@
-"""Numbers: video volume, how long photos stay, night brightness."""
+"""Numbers: video volume, how long photos stay (and Living collage and Build-up steps), night brightness."""
 
 from __future__ import annotations
 
@@ -21,6 +21,14 @@ NUMBERS: tuple[NumberEntityDescription, ...] = (
     ),
     NumberEntityDescription(
         key="collage_minutes", translation_key="collage_minutes", native_min_value=1, native_max_value=240,
+        native_step=1, native_unit_of_measurement=UnitOfTime.MINUTES, mode=NumberMode.BOX,
+    ),
+    NumberEntityDescription(
+        key="living_minutes", translation_key="living_minutes", native_min_value=1, native_max_value=240,
+        native_step=1, native_unit_of_measurement=UnitOfTime.MINUTES, mode=NumberMode.BOX,
+    ),
+    NumberEntityDescription(
+        key="build_minutes", translation_key="build_minutes", native_min_value=1, native_max_value=240,
         native_step=1, native_unit_of_measurement=UnitOfTime.MINUTES, mode=NumberMode.BOX,
     ),
     NumberEntityDescription(

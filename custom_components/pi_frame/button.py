@@ -40,6 +40,10 @@ BUTTONS: tuple[PiFrameButtonDescription, ...] = (
         entity_category=EntityCategory.CONFIG, press=lambda c: c.reboot(), admin=True,
     ),
     PiFrameButtonDescription(
+        key="shutdown", translation_key="shutdown", entity_category=EntityCategory.CONFIG,
+        press=lambda c: c.shutdown(), admin=True,
+    ),
+    PiFrameButtonDescription(
         key="check_updates", translation_key="check_updates", entity_category=EntityCategory.DIAGNOSTIC,
         press=lambda c: c.github_check(), admin=True, slow=True,
     ),

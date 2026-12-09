@@ -15,12 +15,12 @@ It talks to the frame over your home network. Nothing goes through the internet.
 | **Buttons** | Next and previous picture, next set, 3D turn, play a video, play a clip, stop the video |
 | **Switches** | Slideshow (pause and carry on), videos in the slideshow, video sound, clock, date, weather, photo details, memories, showcase, and one switch for each album |
 | **Choices** | Slideshow style, jokes and facts, picture changes, photos in a collage, video moments, photo order, clock corner and size |
-| **Numbers and times** | Video volume, minutes per photo and per collage, night brightness, screen schedule and night dimming times |
+| **Numbers and times** | Video volume, minutes per photo and per collage, Living collage and Build-up timing, night brightness, screen schedule and night dimming times |
 | **Sensors** | Picture name, next and last change, style now, photos, videos, health, someone nearby (presence sensor), video playing, needs attention, CPU temperature, storage, Wi-Fi |
 | **Updates** | New Pi Frame versions appear in Settings → Updates |
 
-With the frame's **admin password**, you also get **Restart frame software**, **Restart the Pi**
-and **Check for updates**, and you can install updates from Home Assistant. Without it, those
+With the frame's **admin password**, you also get **Restart frame software**, **Restart the Pi**,
+**Shut down the Pi** and **Check for updates**, and you can install updates from Home Assistant. Without it, those
 stay on the frame's own page, and Home Assistant only tells you when an update is available.
 
 ## Install

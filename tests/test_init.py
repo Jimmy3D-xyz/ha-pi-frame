@@ -40,6 +40,8 @@ async def test_entities(hass: HomeAssistant, frame, entry) -> None:
     assert hass.states.get("select.pi_frame_photos_in_a_collage").state == "mix"
     assert hass.states.get("select.pi_frame_video_moments").state == "30"
     assert hass.states.get("number.pi_frame_video_volume").state == "70"
+    assert hass.states.get("number.pi_frame_build_up_minutes_per_photo").state == "1"
+    assert hass.states.get("number.pi_frame_living_collage_minutes_per_swap").state == "5"
     assert hass.states.get("time.pi_frame_screen_off_at").state == "22:30:00"
     assert hass.states.get("image.pi_frame_on_screen") is not None
     # without the admin password: no restart buttons, and updates can't be installed from HA
@@ -101,6 +103,7 @@ async def test_admin(hass: HomeAssistant, frame, admin_entry) -> None:
     frame.post(BASE + "/api/admin/unlock", json={"unlocked": True}, cookies={"pf_admin": "tok"})
     frame.get(BASE + "/api/maintenance/update/github", json=GITHUB)
     frame.post(BASE + "/api/maintenance/reboot", json={"status": "success"})
+    frame.post(BASE + "/api/maintenance/shutdown", json={"status": "success"})
     frame.post(BASE + "/api/maintenance/update/github/install", json={"status": "success"})
     await _setup(hass, admin_entry)
 
@@ -110,6 +113,8 @@ async def test_admin(hass: HomeAssistant, frame, admin_entry) -> None:
     await hass.services.async_call("button", "press", {"entity_id": "button.pi_frame_restart_the_pi"}, blocking=True)
     reboot = _calls(frame, "POST", "/api/maintenance/reboot")
     assert len(reboot) == 1 and reboot[0][3]["Cookie"] == "pf_admin=tok"
+    await hass.services.async_call("button", "press", {"entity_id": "button.pi_frame_shut_down_the_pi"}, blocking=True)
+    assert len(_calls(frame, "POST", "/api/maintenance/shutdown")) == 1
 
     await hass.services.async_call("update", "install", {"entity_id": "update.pi_frame_software"}, blocking=True)
     assert len(_calls(frame, "POST", "/api/maintenance/update/github/install")) == 1

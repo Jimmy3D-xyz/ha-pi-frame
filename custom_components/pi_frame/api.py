@@ -224,6 +224,9 @@ class PiFrameClient:
     async def reboot(self) -> None:
         await self._request("POST", "/api/maintenance/reboot", admin=True)
 
+    async def shutdown(self) -> None:
+        await self._request("POST", "/api/maintenance/shutdown", admin=True)
+
     async def github_check(self) -> dict:
         return await self._request("POST", "/api/maintenance/update/github/check", admin=True,
                                    timeout=aiohttp.ClientTimeout(total=60))
