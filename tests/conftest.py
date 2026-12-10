@@ -32,7 +32,7 @@ CONFIG = {
     "slideshow_styles": ["story"], "slideshow_style": "story", "overlay_fun": "off",
     "transition_effects": "all", "collage_count": 0, "clip_every_minutes": 30, "sd_rotation_mode": "random",
     "overlay_corner": "bottom-left", "overlay_size": "medium", "video_volume": 70, "single_minutes": 10,
-    "collage_minutes": 5, "living_minutes": 5, "build_minutes": 1, "monitor_night_brightness": 40, "monitor_brightness": 80,
+    "collage_minutes": 5, "living_minutes": 5, "build_minutes": 1, "mixed_minutes": 1, "monitor_night_brightness": 40, "monitor_brightness": 80,
     "screen_on_time": "07:00", "screen_off_time": "22:30", "monitor_night_from": "21:00",
     "monitor_night_to": "07:00",
 }

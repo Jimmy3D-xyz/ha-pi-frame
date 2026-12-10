@@ -95,6 +95,7 @@
       "collage_minutes": { "name": "Minutes per collage" },
       "living_minutes": { "name": "Living collage: minutes per swap" },
       "build_minutes": { "name": "Build-up: minutes per photo" },
+      "mixed_minutes": { "name": "Ever-changing: minutes per change" },
       "night_brightness": { "name": "Night brightness" }
     },
     "select": {
@@ -105,7 +106,8 @@
           "story": "Story",
           "spotlight": "Spotlight",
           "living": "Living collage",
-          "buildup": "Build-up"
+          "buildup": "Build-up",
+          "mixed": "Ever-changing"
         },
         "state_attributes": { "taking_turns": { "name": "Taking turns" } }
       },
@@ -161,7 +163,8 @@
           "story": "Story",
           "spotlight": "Spotlight",
           "living": "Living collage",
-          "buildup": "Build-up"
+          "buildup": "Build-up",
+          "mixed": "Ever-changing"
         }
       },
       "photos": { "name": "Photos", "unit_of_measurement": "photos" },

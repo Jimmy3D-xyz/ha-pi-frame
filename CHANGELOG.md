@@ -2,9 +2,9 @@
 
 ## Not released yet
 
-- Slideshow style and Style now know Build-up (needs Pi Frame 0.39.0 or newer)
+- Slideshow style and Style now know Build-up and Ever-changing (needs Pi Frame 0.39.0 or newer)
 - A Shut down the Pi button (admin), for turning the frame off safely before unplugging it
-- Living collage's swap time and Build-up's time per photo, as numbers (Build-up's needs Pi Frame 0.39.0 or newer)
+- Living collage's swap time, Build-up's time per photo and Ever-changing's time per change, as numbers (the last two need Pi Frame 0.39.0 or newer)
 
 ## 0.3.2
 

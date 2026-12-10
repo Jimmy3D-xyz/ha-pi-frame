@@ -32,6 +32,10 @@ NUMBERS: tuple[NumberEntityDescription, ...] = (
         native_step=1, native_unit_of_measurement=UnitOfTime.MINUTES, mode=NumberMode.BOX,
     ),
     NumberEntityDescription(
+        key="mixed_minutes", translation_key="mixed_minutes", native_min_value=1, native_max_value=240,
+        native_step=1, native_unit_of_measurement=UnitOfTime.MINUTES, mode=NumberMode.BOX,
+    ),
+    NumberEntityDescription(
         key="monitor_night_brightness", translation_key="night_brightness", native_min_value=0,
         native_max_value=100, native_step=5, native_unit_of_measurement=PERCENTAGE, mode=NumberMode.SLIDER,
         entity_category=EntityCategory.CONFIG,
